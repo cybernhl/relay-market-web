@@ -1,5 +1,6 @@
 # relay-market-web docs
 
+- [宿主整合文件（plugin / JS SDK）](host-integration.md)
 - [Web Component plugin 與靜態部署 demo](plugin-demo.md)
 - [前端架構規劃](architecture.md)
 - [變更歷史](CHANGELOG.md)

@@ -24,11 +24,11 @@
 <main>
   <div class="host-note">
     這是宿主商城頁面。媒合專區只靠一行 script 加一個標籤嵌入：
-    <code>&lt;script src="../plugin/relay-market.js"&gt;&lt;/script&gt;</code>
+    <code>&lt;script type="module" src="../plugin/relay-market.js"&gt;&lt;/script&gt;</code>
     <code>&lt;relay-market mode="mock"&gt;&lt;/relay-market&gt;</code><br>
     宿主提供會員 token、主題色（CSS 變數）與錢包扣款/退款 callback；事件以
     <code>relay-market:order</code> 通知宿主。演示模式資料在本機模擬，不連任何後端。
-    試試買「新加坡節點」（賣家離線）看逾時與重送/退款。
+    試試買「新加坡節點」（賣家離線）看逾時與重送/退款；或到「賣家上架」分頁用表單/貼上/檔案匯入節點配置，檢查正規化與試連後上架（host 含 fail 可模擬試連失敗）。
   </div>
 
   <relay-market id="market" mode="mock"></relay-market>
@@ -36,8 +36,9 @@
   <div id="log">宿主事件 log：</div>
 </main>
 
-<script src="../plugin/relay-market.js"></script>
-<script>
+<script type="module">
+  import "../plugin/relay-market.js";
+  import { RelayMarketClient } from "../plugin/relay-market-client.js";
   var hostBalance = 1000;
   var logEl = document.getElementById('log');
   function log(msg) { logEl.textContent += '\n' + new Date().toLocaleTimeString() + ' ' + msg; }
@@ -63,6 +64,14 @@
   market.addEventListener('relay-market:order', function (e) {
     log('訂單事件 ' + e.detail.id + ' → ' + e.detail.state + '（' + e.detail.step + '）');
   });
+  market.addEventListener('relay-market:listing', function (e) {
+    log('上架事件 ' + e.detail.id + ' ' + e.detail.title + ' NT$' + e.detail.price);
+  });
+  // JS SDK 示範：宿主自建 UI 時可用 RelayMarketClient 程式化存取
+  var sdk = new RelayMarketClient({ mode: 'mock' });
+  sdk.listings().then(function (list) { log('SDK listings() 取得 ' + list.length + ' 筆上架'); });
+  var check = RelayMarketClient.normalizeNodeConfig('host=demo.example.com\nport=8883\nusername=u\npassword=password123');
+  log('SDK normalizeNodeConfig ok=' + check.ok + ' provider=' + check.preview.provider);
 </script>
 </body>
 </html>

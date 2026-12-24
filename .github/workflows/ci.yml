@@ -17,9 +17,20 @@ jobs:
           test -f styles.css
           test -f docs/assets/marketplace-animation.gif
           test -f plugin/relay-market.js
+          test -f plugin/relay-market-client.js
+          test -f plugin/src/normalize.js
+          test -f plugin/src/sell-form.js
+          test -f docs/host-integration.md
           test -f demo/index.html
           grep -q "relay-market" demo/index.html
-          ! grep -qiE "mqtt|broker|topic" plugin/relay-market.js demo/index.html
+          ! grep -qiE "mqtt|broker|topic" plugin/relay-market.js plugin/relay-market-client.js plugin/src/*.js demo/index.html
           grep -qi "<html" index.html
           grep -qi "<html" marketplace.html
           echo "static files ok"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Plugin DOM tests
+        run: |
+          npm install --silent
+          npm test

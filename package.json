@@ -1,0 +1,1 @@
+{"description":"Anonymous matching marketplace web frontend + embeddable plugin","devDependencies":{"jsdom":"^25.0.1"},"name":"relay-market-web","private":true,"scripts":{"test":"node tests/plugin.test.mjs"},"type":"module","version":"0.1.0"}
