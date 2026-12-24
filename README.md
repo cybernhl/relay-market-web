@@ -1,5 +1,9 @@
 # relay-market-web
 
+[![CI](https://github.com/cybernhl/relay-market-web/actions/workflows/ci.yml/badge.svg)](https://github.com/cybernhl/relay-market-web/actions/workflows/ci.yml)
+
+Version: `v0.1.0-poc`（PoC 階段，介面可能變更）
+
 Anonymous matching marketplace web frontend — listings, orders, escrow and account UI. Talks only to the marketplace API.
 
 匿名撮合商城前端：上架、下單、escrow、帳戶介面，只呼叫後端 API

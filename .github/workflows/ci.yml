@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check static files exist
+        run: |
+          test -f index.html
+          test -f marketplace.html
+          test -f app.js
+          test -f marketplace.js
+          test -f styles.css
+          test -f docs/assets/marketplace-animation.gif
+          grep -qi "<html" index.html
+          grep -qi "<html" marketplace.html
+          echo "static files ok"
