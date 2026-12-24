@@ -16,6 +16,10 @@ jobs:
           test -f marketplace.js
           test -f styles.css
           test -f docs/assets/marketplace-animation.gif
+          test -f plugin/relay-market.js
+          test -f demo/index.html
+          grep -q "relay-market" demo/index.html
+          ! grep -qiE "mqtt|broker|topic" plugin/relay-market.js demo/index.html
           grep -qi "<html" index.html
           grep -qi "<html" marketplace.html
           echo "static files ok"

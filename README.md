@@ -38,6 +38,12 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 - MP4 版：[docs/assets/marketplace-animation.mp4](docs/assets/marketplace-animation.mp4)（GitHub README 不保證內嵌播放 MP4，以 GIF 為主）
 - 互動版：[docs/marketplace-animation.html](docs/marketplace-animation.html)（離線開啟，14 步）
 
+## Plugin（宿主商城嵌入）
+
+`plugin/relay-market.js`：框架無關 Web Component `<relay-market>`，宿主商城一行 script 加一個標籤嵌入媒合專區，
+宿主提供 token、主題色（CSS 變數）與錢包 callback。`demo/index.html` 為模擬宿主頁（mock 模式，靜態部署即可展示）。
+部署選項與步驟見 [docs/plugin-demo.md](docs/plugin-demo.md)（private repo 首選 Cloudflare Pages 免費方案）。
+
 ## PoC 程式碼
 
 `index.html` / `marketplace.html` + `app.js` / `marketplace.js` / `styles.css`：dashboard 與商城頁（上架、選購、下單、escrow、餘額、重送、備援模板匯入/匯出），只呼叫 relay-market-api 的 HTTP API。本地預覽：`python3 -m http.server 18083` 後開 `http://127.0.0.1:18083/marketplace.html`（需後端 API 在 18082）。
@@ -50,5 +56,6 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 | 2026-12-24 | v0.1.0-poc | PoC 拆分進 repo：dashboard + 商城前端（上架/下單/escrow/餘額/重送/備援模板匯入匯出）、流程動畫 GIF/MP4/互動 HTML（`8f74657`） |
 | 2026-12-24 | v0.1.0-poc | 補齊 .gitignore、LICENSE 佔位、SECURITY.md、CI 靜態檢查 workflow、版本 badge（`f6e8029`） |
 | 2026-12-24 | v0.1.0-poc | README History 章節 + docs/CHANGELOG.md；修正狀態敘述與文件索引 |
+| 2026-12-24 | v0.1.0-poc | Web Component plugin + 宿主 demo + 靜態部署文件（Cloudflare Pages 首選） |
 
 完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。

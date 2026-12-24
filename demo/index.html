@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XX 商城 — 媒合專區（plugin demo）</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; margin: 0; background: #eef1f6; color: #1c2430; }
+  header { background: #123a6d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  header b { font-size: 18px; }
+  main { max-width: 960px; margin: 20px auto; padding: 0 16px 40px; }
+  .host-note { background: #fff; border: 1px solid #dfe3ea; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 14px; }
+  .host-note code { background: #f0f2f7; padding: 1px 6px; border-radius: 6px; }
+  #log { background: #0f172a; color: #c7e0c7; border-radius: 12px; padding: 12px 16px; font-size: 13px;
+         white-space: pre-wrap; min-height: 72px; margin-top: 16px; }
+  relay-market { --rm-accent: #123a6d; --rm-bg: #ffffff; --rm-radius: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <b>XX 商城</b>
+  <span>會員：demo-user · 宿主錢包餘額 NT$<span id="host-balance">1000</span></span>
+</header>
+<main>
+  <div class="host-note">
+    這是宿主商城頁面。媒合專區只靠一行 script 加一個標籤嵌入：
+    <code>&lt;script src="../plugin/relay-market.js"&gt;&lt;/script&gt;</code>
+    <code>&lt;relay-market mode="mock"&gt;&lt;/relay-market&gt;</code><br>
+    宿主提供會員 token、主題色（CSS 變數）與錢包扣款/退款 callback；事件以
+    <code>relay-market:order</code> 通知宿主。演示模式資料在本機模擬，不連任何後端。
+    試試買「新加坡節點」（賣家離線）看逾時與重送/退款。
+  </div>
+
+  <relay-market id="market" mode="mock"></relay-market>
+
+  <div id="log">宿主事件 log：</div>
+</main>
+
+<script src="../plugin/relay-market.js"></script>
+<script>
+  var hostBalance = 1000;
+  var logEl = document.getElementById('log');
+  function log(msg) { logEl.textContent += '\n' + new Date().toLocaleTimeString() + ' ' + msg; }
+  function renderBalance() { document.getElementById('host-balance').textContent = hostBalance; }
+
+  var market = document.getElementById('market');
+  // 宿主提供會員 token（真 API 模式時隨請求送出）
+  market.tokenProvider = function () { return 'demo-host-token'; };
+  // 宿主錢包 callback：扣款與退款都回到宿主帳本
+  market.wallet = {
+    charge: function (amount, orderId) {
+      if (hostBalance < amount) { log('錢包扣款失敗（餘額不足）' + orderId); return false; }
+      hostBalance -= amount; renderBalance();
+      log('錢包扣款 NT$' + amount + '（' + orderId + '），宿主餘額 NT$' + hostBalance);
+      return true;
+    },
+    refund: function (amount, orderId) {
+      hostBalance += amount; renderBalance();
+      log('錢包退款 NT$' + amount + '（' + orderId + '），宿主餘額 NT$' + hostBalance);
+      return true;
+    }
+  };
+  market.addEventListener('relay-market:order', function (e) {
+    log('訂單事件 ' + e.detail.id + ' → ' + e.detail.state + '（' + e.detail.step + '）');
+  });
+</script>
+</body>
+</html>
