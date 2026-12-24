@@ -48,6 +48,8 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 
 `index.html` / `marketplace.html` + `app.js` / `marketplace.js` / `styles.css`：dashboard 與商城頁（上架、選購、下單、escrow、餘額、重送、備援模板匯入/匯出），只呼叫 relay-market-api 的 HTTP API。本地預覽：`python3 -m http.server 18083` 後開 `http://127.0.0.1:18083/marketplace.html`（需後端 API 在 18082）。
 
+> PoC 轉正式規劃：[PRODUCTION-PLAN（relay-market-api 主副本）](https://github.com/cybernhl/relay-market-api/blob/main/docs/PRODUCTION-PLAN.md)，本 repo 不複製內容。
+
 ## History / 變更歷史
 
 | 日期 | 版本 | 變更 |
@@ -58,5 +60,6 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 | 2026-12-24 | v0.1.0-poc | README History 章節 + docs/CHANGELOG.md；修正狀態敘述與文件索引 |
 | 2026-12-24 | v0.1.0-poc | Web Component plugin + 宿主 demo + 靜態部署文件（Cloudflare Pages 首選） |
 | 2026-12-24 | v0.1.0-poc | Demo 部署上 Cloudflare Pages：https://relay-market-demo.pages.dev/（根目錄入口頁導向 /demo/） |
+| 2026-12-24 | v0.1.0-poc | README/docs 連結 PRODUCTION-PLAN 主副本（relay-market-api） |
 
 完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
