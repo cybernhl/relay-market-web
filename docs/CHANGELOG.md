@@ -2,6 +2,8 @@
 
 ## v0.1.0-poc（2026-12-24）
 
+- Demo 視覺美化（不改功能/API）：新增入口 landing 頁 landing/index.html（主視覺/功能卡/流程動畫/CTA，部署為 Pages 根目錄）；宿主 demo 深色漸層 sticky header、hero 與提示卡、事件 log 終端風；plugin 現代商城風——商品卡 hover 陰影、地區 chip、賣家在線徽章、星級評分、流程步驟 pills、訂單狀態徽章、帳戶統計卡、分段式 tabs、標頭餘額徽章、表單 focus 光暈與通知卡；樣式模組化拆分 plugin/src/styles/base.js、cards.js、forms.js，styles.js 只做組裝；npm test 27 項通過，部署 Pages 驗證 200
+
 - Plugin demo 切 api 模式：demo/index.html 接 https://relay-market-api-demo.sitdev002.workers.dev（Workers + D1），每瀏覽器 localStorage 獨立 demo token/帳號、可重置；JS SDK 同步 api 模式與餘額同步
 - ApiAdapter 補訂單狀態輪詢（buy/resend 到 closed/refunded/timeout）、立即退款端點、後端錯誤訊息；元件即時更新訂單列與錯誤提示
 - 測試增至 27 項（api adapter polling/refund/error）；部署 Cloudflare Pages relay-market-demo 並驗證

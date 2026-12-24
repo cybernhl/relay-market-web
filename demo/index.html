@@ -5,34 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XX 商城 — 媒合專區（plugin demo）</title>
 <style>
-  body { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; margin: 0; background: #eef1f6; color: #1c2430; }
-  header { background: #123a6d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  header b { font-size: 18px; }
-  header button { border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
-  main { max-width: 960px; margin: 20px auto; padding: 0 16px 40px; }
-  .host-note { background: #fff; border: 1px solid #dfe3ea; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 14px; line-height: 1.7; }
-  .host-note code { background: #f0f2f7; padding: 1px 6px; border-radius: 6px; }
-  #log { background: #0f172a; color: #c7e0c7; border-radius: 12px; padding: 12px 16px; font-size: 13px;
-         white-space: pre-wrap; min-height: 72px; margin-top: 16px; }
-  relay-market { --rm-accent: #123a6d; --rm-bg: #ffffff; --rm-radius: 12px; }
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;margin:0;color:#17233b;
+       background:linear-gradient(180deg,#dfe8f7 0,#eef2f9 320px,#f4f6fb 100%);min-height:100vh}
+  header{background:linear-gradient(120deg,#0b2748,#123a6d 55%,#1d5aa8);color:#fff;padding:18px 24px;
+         display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+         box-shadow:0 10px 30px rgba(11,39,72,.35);position:sticky;top:0;z-index:10}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#f5a623,#ff7a45);
+        display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+  header b{font-size:20px;letter-spacing:.04em}
+  header .tag{font-size:12px;opacity:.78}
+  .member{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}
+  .wallet{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 16px}
+  .wallet b{font-size:16px}
+  header button{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:99px;
+                padding:7px 15px;cursor:pointer;font-family:inherit;font-weight:600;transition:background .15s}
+  header button:hover{background:rgba(255,255,255,.16)}
+  main{max-width:1020px;margin:28px auto;padding:0 18px 48px}
+  .hero{background:#fff;border:1px solid #dde4f0;border-radius:20px;padding:24px 26px;margin-bottom:20px;
+        box-shadow:0 14px 36px rgba(18,38,80,.10)}
+  .hero h1{margin:0 0 8px;font-size:24px}
+  .hero p{margin:0;color:#4c5b78;line-height:1.8;font-size:14px}
+  .hero code{background:#eef2fa;color:#123a6d;padding:2px 8px;border-radius:7px;font-size:12.5px;word-break:break-all}
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+  .tip{background:#f6f8fc;border:1px solid #e3eaf5;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.7;color:#40557a}
+  .tip b{display:block;color:#123a6d;margin-bottom:3px}
+  #log{background:#0d1b33;color:#a9e8bb;border-radius:16px;padding:16px 20px;font-size:13px;line-height:1.75;
+       white-space:pre-wrap;min-height:84px;margin-top:20px;box-shadow:0 12px 28px rgba(13,27,51,.28);
+       font-family:ui-monospace,SFMono-Regular,monospace}
+  relay-market{--rm-accent:#123a6d;--rm-bg:#f6f8fc;--rm-radius:16px;display:block}
+  @media(max-width:640px){header{padding:14px 16px}.hero{padding:18px}.hero h1{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
-  <b>XX 商城</b>
-  <span>會員：demo-user · 帳戶餘額 NT$<span id="host-balance">…</span>
-    <button id="reset-account" type="button">重置 demo 帳號</button></span>
+  <div class="brand"><div class="logo">X</div><div><b>XX 商城</b><div class="tag">宿主商城 · 媒合專區 plugin 展示</div></div></div>
+  <div class="member"><span>會員 demo-user</span>
+    <span class="wallet">餘額 <b>NT$<span id="host-balance">…</span></b></span>
+    <button id="reset-account" type="button">重置 demo 帳號</button></div>
 </header>
 <main>
-  <div class="host-note">
-    這是宿主商城頁面。媒合專區只靠一行 script 加一個標籤嵌入，並已切到真後端 API 模式：
+  <section class="hero">
+    <h1>媒合專區，一行嵌入</h1>
+    <p>這是宿主商城頁面。媒合專區只靠一行 script 加一個標籤嵌入，並已切到真後端 API 模式：
     <code>&lt;script type="module" src="../plugin/relay-market.js"&gt;&lt;/script&gt;</code>
     <code>&lt;relay-market mode="api" api-base="https://relay-market-api-demo.sitdev002.workers.dev"&gt;&lt;/relay-market&gt;</code><br>
     宿主提供會員 token 與主題色（CSS 變數）；事件以 <code>relay-market:order</code> 通知宿主。
-    每個瀏覽器自動建立獨立 demo 帳號（初始 NT$1000，資料存後端 D1），重新整理會保留訂單與餘額。
-    試試買「新加坡節點」（賣家離線）看逾時與重送/立即退款；或到「賣家上架」分頁用表單/貼上/檔案匯入節點配置，
-    檢查正規化與後端試連後上架（host 含 fail 可模擬試連失敗）。
-  </div>
+    每個瀏覽器自動建立獨立 demo 帳號（初始 NT$1000，資料存後端 D1），重新整理會保留訂單與餘額。</p>
+    <div class="tips">
+      <div class="tip"><b>試試購買</b>買「新加坡節點」（賣家離線）看逾時、重送與立即退款。</div>
+      <div class="tip"><b>試試上架</b>「賣家上架」分頁用表單/貼上/檔案匯入節點配置，檢查正規化與試連。</div>
+      <div class="tip"><b>試連失敗</b>host 含 fail 可模擬試連失敗，格式錯誤會逐條提示。</div>
+    </div>
+  </section>
 
   <relay-market id="market" mode="api"
     api-base="https://relay-market-api-demo.sitdev002.workers.dev"></relay-market>

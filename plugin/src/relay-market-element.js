@@ -190,11 +190,12 @@ export class RelayMarket extends HTMLElement {
   _render() {
     const mode = this.getAttribute('mode') || 'mock';
     let html = '<style>' + CSS + '</style><div class="wrap">';
-    html += '<h2>媒合專區</h2><div class="sub">匿名撮合 · 付款託管 · 逾時自動退款至帳戶餘額'
-      + (mode === 'mock' ? '（演示模式，資料在本機模擬）' : '') + '</div>';
+    html += '<div class="head"><div><h2>媒合專區</h2><div class="sub">匿名撮合 · 付款託管 · 逾時自動退款至帳戶餘額'
+      + (mode === 'mock' ? '（演示模式，資料在本機模擬）' : '') + '</div></div>'
+      + '<span class="balance-pill">餘額 <b>NT$' + esc(this._account.balance) + '</b></span></div>';
     html += '<div class="tabs">' + TABS.map(([t, label]) =>
       '<button data-tab="' + t + '" class="' + (this._tab === t ? 'on' : '') + '">' + label + '</button>').join('') + '</div>';
-    if (this._error) html += '<div class="err">載入失敗：' + esc(this._error) + '</div>';
+    if (this._error) html += '<div class="alert">載入失敗：' + esc(this._error) + '</div>';
 
     if (this._tab === 'market') html += marketView(this._listings, this._selected);
     else if (this._tab === 'sell') html += sellFormView(this._sell);

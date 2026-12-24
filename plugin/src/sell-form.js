@@ -75,16 +75,16 @@ function resultBlock(s) {
     html += '<ul class="msgs warn">' + r.warnings.map((w) => '<li>' + esc(w) + '</li>').join('') + '</ul>';
   }
   if (r.ok) {
-    html += '<div class="ok">格式檢查通過，正規化結果（password 已遮罩）：</div>'
+    html += '<div class="notice ok">格式檢查通過，正規化結果（password 已遮罩）：</div>'
       + '<pre class="preview">' + esc(JSON.stringify(r.preview, null, 2)) + '</pre>';
   }
   return html;
 }
 
 function trialBlock(s) {
-  if (s.trial === 'testing') return '<div>試連驗證中…</div>';
-  if (s.trial === 'ok') return '<div class="ok">' + esc(s.trialMessage) + '</div>';
-  if (s.trial === 'fail') return '<div class="err">' + esc(s.trialMessage) + '</div>';
+  if (s.trial === 'testing') return '<div class="notice warn-b badge">試連驗證中…</div>';
+  if (s.trial === 'ok') return '<div class="notice ok">' + esc(s.trialMessage) + '</div>';
+  if (s.trial === 'fail') return '<div class="notice err">' + esc(s.trialMessage) + '</div>';
   return '';
 }
 
@@ -105,10 +105,10 @@ export function sellFormView(s) {
     + configFields(s)
     + resultBlock(s)
     + trialBlock(s)
-    + (s.notice ? '<div class="ok">' + esc(s.notice) + '</div>' : '')
+    + (s.notice ? '<div class="notice ok">' + esc(s.notice) + '</div>' : '')
     + '<div class="actions">'
-    + '<button type="button" data-action="validate">檢查並正規化</button>'
-    + '<button type="button" data-action="trial"' + (canTrial ? '' : ' disabled') + '>試連驗證</button>'
+    + '<button type="button" class="ghost" data-action="validate">檢查並正規化</button>'
+    + '<button type="button" class="ghost" data-action="trial"' + (canTrial ? '' : ' disabled') + '>試連驗證</button>'
     + '<button type="button" class="primary" data-action="submit"' + (canSubmit ? '' : ' disabled') + '>'
     + (s.submitting ? '上架中…' : '送出上架') + '</button>'
     + '</div></form>';

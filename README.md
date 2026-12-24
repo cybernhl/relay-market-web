@@ -73,5 +73,6 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 
 | 2026-12-24 | v0.1.0-poc | Git 工作規則：fetch/pull 先行、不開分支（docs/git-workflow.md） |
 | 2026-12-24 | v0.1.0-poc | Plugin demo 切 api 模式接 relay-market-api Workers + D1：每瀏覽器獨立 demo 帳號、訂單狀態輪詢、重送/立即退款、後端試連；部署 Pages 驗證 |
+| 2026-12-24 | v0.1.0-poc | Demo 視覺美化：入口 landing 頁（landing/index.html）、宿主 demo 深色漸層 header/hero/提示卡、plugin 現代商城風（卡片陰影/圓角/狀態徽章/分段 tabs/餘額徽章/帳戶統計卡），styles 模組化拆分 plugin/src/styles/（base/cards/forms），不改功能/API；部署 Pages 驗證 |
 
 完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。

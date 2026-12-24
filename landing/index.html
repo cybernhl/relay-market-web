@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>匿名撮合商城 — 媒合專區 plugin</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;margin:0;color:#17233b;background:#f4f6fb}
+  .hero{background:linear-gradient(130deg,#081d38,#123a6d 55%,#1d5aa8);color:#fff;padding:72px 24px 84px;text-align:center}
+  .logo{width:64px;height:64px;margin:0 auto 20px;border-radius:18px;background:linear-gradient(140deg,#f5a623,#ff7a45);
+        display:grid;place-items:center;font-weight:900;font-size:30px;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+  h1{margin:0 0 14px;font-size:clamp(30px,5vw,46px);letter-spacing:.03em}
+  .hero p{margin:0 auto 30px;max-width:640px;line-height:1.9;opacity:.88;font-size:16px}
+  .cta{display:inline-block;background:linear-gradient(135deg,#f5a623,#ff7a45);color:#fff;text-decoration:none;
+       font-weight:800;font-size:17px;padding:15px 40px;border-radius:99px;box-shadow:0 14px 30px rgba(255,122,69,.4);
+       transition:transform .15s,filter .15s}
+  .cta:hover{transform:translateY(-2px);filter:brightness(1.07)}
+  main{max-width:1020px;margin:-44px auto 0;padding:0 18px 56px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid #e1e8f4;border-radius:18px;padding:22px;box-shadow:0 14px 34px rgba(18,38,80,.10)}
+  .card .icon{font-size:26px;margin-bottom:10px}
+  .card h3{margin:0 0 8px;font-size:16px;color:#123a6d}
+  .card p{margin:0;font-size:13.5px;line-height:1.75;color:#4c5b78}
+  .anim{margin-top:22px;background:#fff;border:1px solid #e1e8f4;border-radius:18px;padding:22px;
+        box-shadow:0 14px 34px rgba(18,38,80,.10);text-align:center}
+  .anim h2{margin:0 0 14px;font-size:19px;color:#123a6d}
+  .anim img{max-width:100%;border-radius:12px}
+  .anim a{color:#1d5aa8;font-weight:700}
+  footer{text-align:center;color:#8494b3;font-size:12.5px;padding:0 18px 36px;line-height:1.8}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="logo">X</div>
+  <h1>匿名撮合商城</h1>
+  <p>賣家上架加工服務、買家付款託管、平台匿名媒合交握，逾時自動退款。
+     媒合專區以 Web Component plugin 嵌入任何宿主商城，一行 script 即可上線。</p>
+  <a class="cta" href="demo/">進入 Demo →</a>
+</section>
+<main>
+  <div class="cards">
+    <div class="card"><div class="icon">🛒</div><h3>上架與購買</h3>
+      <p>賣家表單/貼上/檔案匯入節點配置，格式檢查與試連通過才上架；買家一鍵購買、付款託管。</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>匿名媒合</h3>
+      <p>買賣雙方不見彼此身分，平台媒合確認後連線交握，session 進行、結算自動完成。</p></div>
+    <div class="card"><div class="icon">↩️</div><h3>逾時退款</h3>
+      <p>限時未完成交握自動作廢，退款回帳戶餘額下次購買；也可按重送重新媒合（上限 3 次）。</p></div>
+    <div class="card"><div class="icon">🧩</div><h3>Plugin 嵌入</h3>
+      <p>框架無關 Web Component + JS SDK，宿主提供 token、主題色與錢包 callback 即可整合。</p></div>
+  </div>
+  <section class="anim">
+    <h2>媒合流程</h2>
+    <img src="docs/assets/marketplace-animation.gif" alt="媒合流程動畫">
+    <p><a href="docs/assets/marketplace-animation.mp4">MP4 版</a> · <a href="demo/">直接玩 Demo</a></p>
+  </section>
+</main>
+<footer>Demo 環境：前端 Cloudflare Pages · 後端 Workers + D1 · 初始餘額 NT$1000（假錢）</footer>
+</body>
+</html>
