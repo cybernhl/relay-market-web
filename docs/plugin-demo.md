@@ -78,3 +78,9 @@ GitHub Pages 要嘛把 demo 拆到 public repo（只放 demo 與 plugin，不放
 python3 -m http.server 18083
 # 開 http://127.0.0.1:18083/demo/
 ```
+
+## 已部署（2026-12-24）
+
+- Cloudflare Pages project `relay-market-demo`：https://relay-market-demo.pages.dev/
+- 根目錄為入口頁（導向 `/demo/` + 流程動畫），不部署舊 dashboard 當門面；staging 只含入口頁、`demo/`、`plugin/`、`docs/assets/`。
+- 以 wrangler + API token 部署（token 不入 repo）；更新時重組 staging 後 `wrangler pages deploy <staging> --project-name relay-market-demo --branch main`。

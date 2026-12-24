@@ -57,5 +57,6 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 | 2026-12-24 | v0.1.0-poc | 補齊 .gitignore、LICENSE 佔位、SECURITY.md、CI 靜態檢查 workflow、版本 badge（`f6e8029`） |
 | 2026-12-24 | v0.1.0-poc | README History 章節 + docs/CHANGELOG.md；修正狀態敘述與文件索引 |
 | 2026-12-24 | v0.1.0-poc | Web Component plugin + 宿主 demo + 靜態部署文件（Cloudflare Pages 首選） |
+| 2026-12-24 | v0.1.0-poc | Demo 部署上 Cloudflare Pages：https://relay-market-demo.pages.dev/（根目錄入口頁導向 /demo/） |
 
 完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
