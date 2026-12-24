@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; background: #111; color: #eee; }
+h1 { font-size: 1.4rem; } h2 { font-size: 1.05rem; color: #9cf; }
+.sub { color: #aaa; }
+pre { background: #1c1c1c; padding: 1rem; border-radius: 8px; overflow: auto; }
+table { border-collapse: collapse; } td, th { border: 1px solid #444; padding: .35rem .6rem; }
