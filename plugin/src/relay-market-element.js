@@ -69,6 +69,9 @@ export class RelayMarket extends HTMLElement {
   }
 
   _onOrderUpdate(order) {
+    const i = this._orders.findIndex((o) => o.id === order.id);
+    if (i >= 0) this._orders[i] = Object.assign({}, this._orders[i], order);
+    else this._orders.unshift(order);
     this._emit('order', { id: order.id, state: order.state, step: order.step });
     this._adapter.account().then((a) => { this._account = a; this._render(); });
     this._render();
@@ -218,13 +221,13 @@ export class RelayMarket extends HTMLElement {
     root.querySelectorAll('[data-resend]').forEach((b) => {
       b.addEventListener('click', () => {
         const o = this._orders.find((x) => x.id === b.getAttribute('data-resend'));
-        this._adapter.resend(o, (u) => this._onOrderUpdate(u));
+        this._adapter.resend(o, (u) => this._onOrderUpdate(u)).then(() => this._refresh()).catch((e) => { this._error = String(e.message || e); this._render(); });
       });
     });
     root.querySelectorAll('[data-refund]').forEach((b) => {
       b.addEventListener('click', () => {
         const o = this._orders.find((x) => x.id === b.getAttribute('data-refund'));
-        this._adapter.refund(o, (u) => this._onOrderUpdate(u));
+        this._adapter.refund(o, (u) => this._onOrderUpdate(u)).then(() => this._refresh()).catch((e) => { this._error = String(e.message || e); this._render(); });
       });
     });
     if (this._tab === 'sell') this._bindSellForm();

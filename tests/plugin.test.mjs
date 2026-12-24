@@ -98,3 +98,30 @@ el.shadowRoot.querySelector('[data-action="validate"]').click();
 ok(el.shadowRoot.innerHTML.includes('host 格式不正確'), 'paste import error提示');
 
 console.log('\n' + pass + ' passed');
+
+// --- ApiAdapter: buy polls to closed, refund endpoint, backend error message ---
+const { ApiAdapter } = await import('../plugin/src/api-adapter.js');
+let pollCount = 0;
+globalThis.fetch = async (url, opts = {}) => {
+  const path = new URL(url).pathname;
+  const json = (body, status = 200) => ({ ok: status < 300, status, json: async () => body });
+  if (path === '/api/marketplace/orders' && opts.method === 'POST')
+    return json({ id: 'ord-api', state: 'escrow', step: '媒合中', attempt: 1 }, 201);
+  if (path === '/api/marketplace/orders/ord-api') {
+    pollCount += 1;
+    return json({ id: 'ord-api', state: pollCount >= 2 ? 'closed' : 'active', step: '進行中', attempt: 1 });
+  }
+  if (path === '/api/marketplace/orders/ord-api/refund')
+    return json({ id: 'ord-api', state: 'refunded', step: '已退款', attempt: 1 });
+  return json({ error: 'not_found', message: '路徑不存在' }, 404);
+};
+const api = new ApiAdapter({ token: async () => 't' }, 'https://api.example');
+const updates = [];
+const bought = await api.buy({ id: 'svc-tw-01' }, (o) => updates.push(o.state));
+ok(bought.state === 'closed' && updates.join(',') === 'escrow,active,closed', 'ApiAdapter buy polls order updates');
+const refunded = await api.refund({ id: 'ord-api' }, () => {});
+ok(refunded.state === 'refunded', 'ApiAdapter refund endpoint');
+await assert.rejects(() => api.order('missing'), /路徑不存在/);
+pass += 1; console.log('ok - ApiAdapter surfaces backend message');
+
+console.log('api adapter total ' + pass + ' passed');

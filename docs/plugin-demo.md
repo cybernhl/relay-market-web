@@ -2,7 +2,7 @@
 
 `plugin/relay-market.js` 是框架無關的 Web Component（`<relay-market>`，Shadow DOM、CSS 變數主題、無外部資源），
 宿主商城一行 script 加一個標籤即可嵌入媒合專區。`demo/index.html` 模擬宿主商城嵌入，
-展示宿主提供會員 token、主題色與錢包扣款/退款 callback。
+展示宿主提供會員 token 與主題色；線上 demo 已切 api 模式接 Workers + D1 後端。
 
 ## 嵌入方式
 
@@ -82,5 +82,6 @@ python3 -m http.server 18083
 ## 已部署（2026-12-24）
 
 - Cloudflare Pages project `relay-market-demo`：https://relay-market-demo.pages.dev/
+- `/demo/` 為 api 模式，接 https://relay-market-api-demo.sitdev002.workers.dev（D1）；每瀏覽器獨立 demo 帳號，mock 模式仍保留給離線展示。
 - 根目錄為入口頁（導向 `/demo/` + 流程動畫），不部署舊 dashboard 當門面；staging 只含入口頁、`demo/`、`plugin/`、`docs/assets/`。
 - 以 wrangler + API token 部署（token 不入 repo）；更新時重組 staging 後 `wrangler pages deploy <staging> --project-name relay-market-demo --branch main`。

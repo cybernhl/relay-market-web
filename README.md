@@ -45,10 +45,10 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 宿主提供 token、主題色（CSS 變數）與錢包 callback。`plugin/relay-market-client.js` 為 JS SDK
 `RelayMarketClient`，供宿主自建 UI 程式化存取。模組依單一職責分檔於 `plugin/src/`
 （元件殼/畫面/上架表單/格式檢查/mock 與 api 資料層/樣式）。`demo/index.html` 為模擬宿主頁
-（mock 模式，靜態部署即可展示，已部署 https://relay-market-demo.pages.dev/）。
+（api 模式接 Workers + D1 後端，已部署 https://relay-market-demo.pages.dev/；mock 模式仍可離線展示）。
 宿主整合見 [docs/host-integration.md](docs/host-integration.md)，部署選項見
 [docs/plugin-demo.md](docs/plugin-demo.md)（private repo 首選 Cloudflare Pages 免費方案）。
-測試：`npm install && npm test`（DOM + 格式檢查 + SDK，24 項）。
+測試：`npm install && npm test`（DOM + 格式檢查 + SDK + api adapter，27 項）。
 
 ## PoC 程式碼
 
@@ -72,5 +72,6 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 | 2026-12-24 | v0.1.0-poc | Plugin 正式化：賣家上架介面（表單/貼上/檔案匯入、格式檢查與正規化、試連狀態）、JS SDK RelayMarketClient、模組化拆分 plugin/src/、宿主整合文件、DOM 測試 24 項 |
 
 | 2026-12-24 | v0.1.0-poc | Git 工作規則：fetch/pull 先行、不開分支（docs/git-workflow.md） |
+| 2026-12-24 | v0.1.0-poc | Plugin demo 切 api 模式接 relay-market-api Workers + D1：每瀏覽器獨立 demo 帳號、訂單狀態輪詢、重送/立即退款、後端試連；部署 Pages 驗證 |
 
 完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。

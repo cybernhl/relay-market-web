@@ -17,7 +17,7 @@ export class ApiAdapter {
     }));
     if (!res.ok) {
       let detail = '';
-      try { detail = (await res.json()).error || ''; } catch (e) { /* ignore */ }
+      try { const body = await res.json(); detail = body.message || body.error || ''; } catch (e) { /* ignore */ }
       throw new Error('API ' + res.status + (detail ? '：' + detail : ''));
     }
     return res.json();
@@ -26,15 +26,35 @@ export class ApiAdapter {
   listings() { return this._req('/api/marketplace/listings'); }
   account() { return this._req('/api/marketplace/account'); }
   ordersList() { return this._req('/api/marketplace/orders'); }
-  buy(listing) {
-    return this._req('/api/marketplace/orders', {
+  order(id) { return this._req('/api/marketplace/orders/' + encodeURIComponent(id)); }
+
+  async _poll(order, onUpdate) {
+    let current = order;
+    if (onUpdate) onUpdate(current);
+    // 後端狀態由時間推進；輪詢到終態，或 timeout 後停下讓使用者重送/退款。
+    for (let i = 0; i < 40 && !['closed', 'refunded', 'timeout'].includes(current.state); i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      current = await this.order(current.id);
+      if (onUpdate) onUpdate(current);
+    }
+    return current;
+  }
+
+  async buy(listing, onUpdate) {
+    const order = await this._req('/api/marketplace/orders', {
       method: 'POST', body: JSON.stringify({ listing_id: listing.id }),
     });
+    return this._poll(order, onUpdate);
   }
-  resend(order) {
-    return this._req('/api/marketplace/orders/' + encodeURIComponent(order.id) + '/resend', { method: 'POST' });
+  async resend(order, onUpdate) {
+    const resent = await this._req('/api/marketplace/orders/' + encodeURIComponent(order.id) + '/resend', { method: 'POST' });
+    return this._poll(resent, onUpdate);
   }
-  refund() { return Promise.reject(new Error('退款由後端逾時自動處理')); }
+  async refund(order, onUpdate) {
+    const refunded = await this._req('/api/marketplace/orders/' + encodeURIComponent(order.id) + '/refund', { method: 'POST' });
+    if (onUpdate) onUpdate(refunded);
+    return refunded;
+  }
 
   // Seller listing: config is validated/normalized client-side first, then the
   // backend trial-connects before the listing may be presented.
