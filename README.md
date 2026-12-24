@@ -25,7 +25,7 @@ Anonymous matching marketplace web frontend — listings, orders, escrow and acc
 
 ## 狀態
 
-PoC 規劃中：機制已在本地 PoC 驗證，本 repo 為正式拆分骨架，尚未發布。
+PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 驗證；尚未發布正式版，介面可能變更。
 
 ## 文件
 
@@ -41,3 +41,14 @@ PoC 規劃中：機制已在本地 PoC 驗證，本 repo 為正式拆分骨架�
 ## PoC 程式碼
 
 `index.html` / `marketplace.html` + `app.js` / `marketplace.js` / `styles.css`：dashboard 與商城頁（上架、選購、下單、escrow、餘額、重送、備援模板匯入/匯出），只呼叫 relay-market-api 的 HTTP API。本地預覽：`python3 -m http.server 18083` 後開 `http://127.0.0.1:18083/marketplace.html`（需後端 API 在 18082）。
+
+## History / 變更歷史
+
+| 日期 | 版本 | 變更 |
+|---|---|---|
+| 2026-12-24 | v0.1.0-poc | 初始骨架：README + docs/architecture.md（`d4bb2b7`） |
+| 2026-12-24 | v0.1.0-poc | PoC 拆分進 repo：dashboard + 商城前端（上架/下單/escrow/餘額/重送/備援模板匯入匯出）、流程動畫 GIF/MP4/互動 HTML（`8f74657`） |
+| 2026-12-24 | v0.1.0-poc | 補齊 .gitignore、LICENSE 佔位、SECURITY.md、CI 靜態檢查 workflow、版本 badge（`f6e8029`） |
+| 2026-12-24 | v0.1.0-poc | README History 章節 + docs/CHANGELOG.md；修正狀態敘述與文件索引 |
+
+完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
