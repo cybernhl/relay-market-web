@@ -52,7 +52,7 @@
     <code>&lt;script type="module" src="../plugin/relay-market.js"&gt;&lt;/script&gt;</code>
     <code>&lt;relay-market mode="api" api-base="https://relay-market-api-demo.sitdev002.workers.dev"&gt;&lt;/relay-market&gt;</code><br>
     宿主提供會員 token 與主題色（CSS 變數）；事件以 <code>relay-market:order</code> 通知宿主。
-    每個瀏覽器自動建立獨立 demo 帳號（初始 NT$1000，資料存後端 D1），重新整理會保留訂單與餘額。</p>
+    每個瀏覽器自動建立獨立 demo 帳號（初始 NT$1000，資料存後端 D1），重新整理會保留訂單與餘額。<br>初代驗證公開 Demo 雙部署點（同一後端）：<a href="https://relay-market-demo.pages.dev/demo/">Cloudflare Pages 主站</a> · <a href="https://relay-market-demo-dpfcqmbeg8ez.edgeone.dev/demo/">EdgeOne 備援站</a>，兩邊皆 api 模式連 Workers。</p>
     <div class="tips">
       <div class="tip"><b>試試購買</b>買「新加坡節點」（賣家離線）看逾時、重送與立即退款。</div>
       <div class="tip"><b>試試上架</b>「賣家上架」分頁用表單/貼上/檔案匯入節點配置，檢查正規化與試連。</div>

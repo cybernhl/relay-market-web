@@ -85,3 +85,21 @@ python3 -m http.server 18083
 - `/demo/` 為 api 模式，接 https://relay-market-api-demo.sitdev002.workers.dev（D1）；每瀏覽器獨立 demo 帳號，mock 模式仍保留給離線展示。
 - 根目錄為入口頁（導向 `/demo/` + 流程動畫），不部署舊 dashboard 當門面；staging 只含入口頁、`demo/`、`plugin/`、`docs/assets/`。
 - 以 wrangler + API token 部署（token 不入 repo）；更新時重組 staging 後 `wrangler pages deploy <staging> --project-name relay-market-demo --branch main`。
+
+## 初代驗證公開 Demo 雙部署點（2026-12-25）
+
+| 部署點 | URL | 角色 |
+|---|---|---|
+| Cloudflare Pages | https://relay-market-demo.pages.dev/ （demo 在 `/demo/`） | 主站 |
+| EdgeOne Makers | https://relay-market-demo-dpfcqmbeg8ez.edgeone.dev/ （demo 在 `/demo/`） | 備援/對照，證明不綁單一託管商 |
+
+- 兩邊同一份靜態 staging（landing 入口 + `demo/` + `plugin/` + `docs/assets/`），
+  landing 與 demo 頁互鏈對方部署點。
+- 兩邊皆 `mode="api"` 連同一後端 https://relay-market-api-demo.sitdev002.workers.dev
+  （Workers + D1）；後端 CORS `ALLOWED_ORIGINS` 已加入 EdgeOne 網域
+  （含 `https://relay-market-demo-*.edgeone.dev` pattern，重新部署換 hash 網域仍可用，
+  但只放行本專案前綴）。
+- EdgeOne 為 Direct Upload 部署，更新需重新上傳 staging zip（根目錄 `index.html`）；
+  Pages 以 wrangler 部署。兩邊帳號/訂單資料都在同一 D1，換部署點 token 不同即不同 demo 帳號。
+- 驗證（2026-12-25）：兩 origin preflight 皆 204、惡意 origin 403；
+  兩邊開戶 NT$1000 → 購買 svc-tw-01 → 結算 closed → 餘額 NT$900。
