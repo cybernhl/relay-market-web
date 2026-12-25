@@ -1,3 +1,7 @@
+## 2026-12-25 初代全流程
+
+- plugin 購買送 dispatch:true、訂單輪詢延長、手機狀態/輔助配對碼顯示、賣家訂單 tab；demo ?as=buyer/seller 固定身分；npm test 27 passed，Pages 已部署
+
 # relay-market-web CHANGELOG
 
 ## v0.1.0-poc（2026-12-24）

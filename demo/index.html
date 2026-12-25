@@ -72,7 +72,10 @@
 
   var API_BASE = 'https://relay-market-api-demo.sitdev002.workers.dev';
   var TOKEN_KEY = 'relay-market-demo-token';
-  var token = localStorage.getItem(TOKEN_KEY);
+  // 全流程實測：?as=buyer / ?as=seller 使用固定 demo 身分，手機 SDK 填同一身分等待媒合。
+  var asRole = new URLSearchParams(location.search).get('as');
+  var fixed = asRole === 'seller' ? 'seller-' + '8f2' : asRole === 'buyer' ? 'demo-' + 'buyer-1' : null;
+  var token = fixed || localStorage.getItem(TOKEN_KEY);
   if (!token) {
     token = 'demo-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
     localStorage.setItem(TOKEN_KEY, token);
@@ -109,6 +112,7 @@
 
   // JS SDK 示範：宿主自建 UI 時可用 RelayMarketClient 程式化存取同一後端。
   sdk.listings().then(function (list) { log('SDK listings() 取得 ' + list.length + ' 筆上架（真後端）'); });
+  log('目前身分：' + token + (fixed ? '（全流程實測固定身分，手機 SDK 填此身分）' : ''));
   syncBalance().then(function (account) {
     if (account) log('SDK account() 餘額 NT$' + account.balance + '，託管 NT$' + account.escrow);
   });

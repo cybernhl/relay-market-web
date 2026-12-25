@@ -26,14 +26,15 @@ export class ApiAdapter {
   listings() { return this._req('/api/marketplace/listings'); }
   account() { return this._req('/api/marketplace/account'); }
   ordersList() { return this._req('/api/marketplace/orders'); }
+  sellerOrders() { return this._req('/api/marketplace/seller/orders'); }
   order(id) { return this._req('/api/marketplace/orders/' + encodeURIComponent(id)); }
 
   async _poll(order, onUpdate) {
     let current = order;
     if (onUpdate) onUpdate(current);
     // 後端狀態由時間推進；輪詢到終態，或 timeout 後停下讓使用者重送/退款。
-    for (let i = 0; i < 40 && !['closed', 'refunded', 'timeout'].includes(current.state); i += 1) {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+    for (let i = 0; i < 150 && !['closed', 'refunded', 'timeout'].includes(current.state); i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
       current = await this.order(current.id);
       if (onUpdate) onUpdate(current);
     }
@@ -42,7 +43,7 @@ export class ApiAdapter {
 
   async buy(listing, onUpdate) {
     const order = await this._req('/api/marketplace/orders', {
-      method: 'POST', body: JSON.stringify({ listing_id: listing.id }),
+      method: 'POST', body: JSON.stringify({ listing_id: listing.id, dispatch: true }),
     });
     return this._poll(order, onUpdate);
   }

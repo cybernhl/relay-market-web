@@ -77,4 +77,6 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 
 | 2026-12-25 | v0.1.0-poc | 初代驗證公開 Demo 雙部署點互鏈：Cloudflare Pages 主站 + EdgeOne 備援站，兩邊 api 模式連同一 Workers+D1 後端（CORS 已放行 EdgeOne 網域），購買流程雙邊驗證 |
 
+| 2026-12-25 | v0.1.0-poc | 初代全流程：購買 dispatch 媒合通知到雙手機 SDK（內建 init 等待）、訂單顯示手機狀態與輔助配對碼、賣家訂單 tab、demo ?as=buyer/seller 固定身分雙無痕實測 |
+
 完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。

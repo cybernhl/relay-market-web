@@ -46,7 +46,12 @@ export function ordersView(orders) {
     '<div class="row"><div><div class="state">' + esc(o.title) + '</div>'
     + '<div class="meta">' + esc(o.id) + ' · NT$' + esc(o.price) + ' · ' + esc(o.created || '') + '</div>'
     + '<div style="margin-top:6px"><span class="badge ' + (STATE_BADGE[o.state] || 'info') + '">'
-    + esc(o.step || o.state) + '</span></div></div>'
+    + esc(o.step || o.state) + '</span></div>'
+    + (o.pairing ? '<div class="meta" style="margin-top:6px">手機 SDK：買方 ' + esc(o.pairing.client.status)
+      + ' / 賣方 ' + esc(o.pairing.server.status)
+      + '（媒合通知已發送至雙手機；輔助配對碼 買方 ' + esc(o.pairing.client.code)
+      + ' · 賣方 ' + esc(o.pairing.server.code) + '）</div>' : '')
+    + '</div>'
     + '<div class="actions">' + (o.state === 'timeout'
       ? '<button class="primary" data-resend="' + esc(o.id) + '">重送</button>'
         + '<button class="ghost" data-refund="' + esc(o.id) + '">立即退款</button>'

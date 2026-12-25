@@ -10,7 +10,7 @@ import { normalizeNodeConfig } from './normalize.js';
 import { MockAdapter } from './mock-adapter.js';
 import { ApiAdapter } from './api-adapter.js';
 
-const TABS = [['market', '上架列表'], ['sell', '賣家上架'], ['orders', '我的訂單'], ['account', '帳戶餘額']];
+const TABS = [['market', '上架列表'], ['sell', '賣家上架'], ['orders', '我的訂單'], ['seller-orders', '賣家訂單'], ['account', '帳戶餘額']];
 
 export class RelayMarket extends HTMLElement {
   static get observedAttributes() { return ['mode', 'api-base']; }
@@ -23,6 +23,7 @@ export class RelayMarket extends HTMLElement {
     this._tab = 'market';
     this._listings = [];
     this._orders = [];
+    this._sellerOrders = [];
     this._account = { balance: 0, escrow: 0 };
     this._selected = null;
     this._error = '';
@@ -56,11 +57,13 @@ export class RelayMarket extends HTMLElement {
 
   async _refresh() {
     try {
-      const [listings, account, orders] = await Promise.all([
-        this._adapter.listings(), this._adapter.account(), this._adapter.ordersList()]);
+      const [listings, account, orders, sellerOrders] = await Promise.all([
+        this._adapter.listings(), this._adapter.account(), this._adapter.ordersList(),
+        this._adapter.sellerOrders ? this._adapter.sellerOrders().catch(() => []) : Promise.resolve([])]);
       this._listings = Array.isArray(listings) ? listings : (listings.listings || []);
       this._account = account;
       this._orders = Array.isArray(orders) ? orders : (orders.orders || []);
+      this._sellerOrders = Array.isArray(sellerOrders) ? sellerOrders : [];
       this._error = '';
     } catch (e) {
       this._error = String(e.message || e);
@@ -200,6 +203,7 @@ export class RelayMarket extends HTMLElement {
     if (this._tab === 'market') html += marketView(this._listings, this._selected);
     else if (this._tab === 'sell') html += sellFormView(this._sell);
     else if (this._tab === 'orders') html += ordersView(this._orders);
+    else if (this._tab === 'seller-orders') html += ordersView(this._sellerOrders);
     else html += accountView(this._account);
     html += '</div>';
     this.shadowRoot.innerHTML = html;

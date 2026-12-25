@@ -27,6 +27,7 @@ export class MockAdapter {
     });
   }
   ordersList() { return Promise.resolve(this.orders.slice()); }
+  sellerOrders() { return Promise.resolve([]); }
 
   // Trial connection (mock): host containing "fail" simulates an unreachable node.
   testConnection(config) {
