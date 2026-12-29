@@ -34,18 +34,18 @@ button.primary{background:#4f6df5;color:#fff;border-color:transparent}
 <path class="link" id="lk-backend-init" d="M430 243 L430 278"/>
 <path class="link" id="lk-client-init" d="M195 390 L360 320"/>
 <path class="link" id="lk-server-init" d="M665 390 L500 320"/>
-<path class="link" id="lk-client-broker" d="M235 412 L345 412"/>
-<path class="link" id="lk-server-broker" d="M625 412 L515 412"/>
+<path class="link" id="lk-client-channel" d="M235 412 L345 412"/>
+<path class="link" id="lk-server-channel" d="M625 412 L515 412"/>
 <path class="link" id="lk-client-target" d="M180 452 C 280 535, 580 535, 680 492"/>
-<path class="link" id="lk-backend-broker" d="M470 243 C 540 300, 540 340, 500 385"/>
-<g class="node" id="n-seller"><rect x="40" y="78" width="140" height="64" rx="14"/><text x="110" y="106">賣家</text><text class="sub" x="110" y="126">broker real 託管不公開 · topic1 待命</text></g>
+<path class="link" id="lk-backend-channel" d="M470 243 C 540 300, 540 340, 500 385"/>
+<g class="node" id="n-seller"><rect x="40" y="78" width="140" height="64" rx="14"/><text x="110" y="106">賣家</text><text class="sub" x="110" y="126">資料通道配置託管不公開 · 媒合頻道待命</text></g>
 <g class="node" id="n-shop"><rect x="300" y="78" width="260" height="64" rx="14"/><text x="430" y="106">匿名商城前端</text><text class="sub" x="430" y="126">只呈現規格/地區/價格/加工能力</text></g>
-<g class="node" id="n-buyer"><rect x="680" y="78" width="140" height="64" rx="14"/><text x="750" y="106">買家</text><text class="sub" x="750" y="126">付款買 init 入口 · escrow</text></g>
+<g class="node" id="n-buyer"><rect x="680" y="78" width="140" height="64" rx="14"/><text x="750" y="106">買家</text><text class="sub" x="750" y="126">付款買媒合入口 · escrow</text></g>
 <g class="node" id="n-backend"><rect x="300" y="185" width="260" height="58" rx="14"/><text x="430" y="210">平台後端</text><text class="sub" x="430" y="230">escrow · 媒合確認 · 餘額明細 · 結算</text></g>
-<g class="node" id="n-init"><rect x="340" y="278" width="180" height="54" rx="14"/><text x="430" y="302">init broker</text><text class="sub" x="430" y="320">初始/備援 · SDK 內部接管</text></g>
-<g class="node" id="n-client"><rect x="55" y="372" width="180" height="80" rx="14"/><text x="145" y="405">client</text><text class="sub" x="145" y="425">MQTT client2 · 執行 API</text></g>
-<g class="node" id="n-broker"><rect x="345" y="372" width="170" height="80" rx="14"/><text x="430" y="405">broker real</text><text class="sub" x="430" y="425">託管配置指派 · 每筆專屬憑證</text></g>
-<g class="node" id="n-server"><rect x="625" y="372" width="180" height="80" rx="14"/><text x="715" y="405">server agent</text><text class="sub" x="715" y="425">MQTT client1 · 加工</text></g>
+<g class="node" id="n-init"><rect x="340" y="278" width="180" height="54" rx="14"/><text x="430" y="302">媒合入口</text><text class="sub" x="430" y="320">初始/備援 · SDK 內部接管</text></g>
+<g class="node" id="n-client"><rect x="55" y="372" width="180" height="80" rx="14"/><text x="145" y="405">client</text><text class="sub" x="145" y="425">執行端 SDK · 執行 API</text></g>
+<g class="node" id="n-channel"><rect x="345" y="372" width="170" height="80" rx="14"/><text x="430" y="405">資料通道</text><text class="sub" x="430" y="425">託管配置指派 · 每筆專屬憑證</text></g>
+<g class="node" id="n-server"><rect x="625" y="372" width="180" height="80" rx="14"/><text x="715" y="405">server agent</text><text class="sub" x="715" y="425">加工端 SDK · 加工</text></g>
 <g class="node" id="n-target"><rect x="625" y="472" width="180" height="58" rx="14"/><text x="715" y="497">目標 API</text><text class="sub" x="715" y="517">真打或 dry-run println</text></g>
 <circle id="pkt" r="10" cx="-50" cy="-50" fill="#5b8cff" stroke="#fff" stroke-width="2.5"/>
 <text id="pkt-label" font-size="12" font-weight="700" text-anchor="middle" fill="#e8eaf2" x="-50" y="-50"></text>
@@ -70,22 +70,22 @@ button.primary{background:#4f6df5;color:#fff;border-color:transparent}
 <script>
 (function(){
 var N={seller:[110,110],shop:[430,110],buyer:[750,110],backend:[430,214],init:[430,305],
-client:[145,412],broker:[430,412],server:[715,412],target:[715,501]};
+client:[145,412],channel:[430,412],server:[715,412],target:[715,501]};
 var steps=[
-{t:'1. 賣家上架託管',d:'賣家上架「broker real 配置」+「約定密語」+「init broker+topic1 與密語」：配置由商城託管不公開，商品頁只呈現規格/地區/價格/加工能力。server agent 在 topic1 待命並心跳證明在線，配置先試連驗證。',paths:[['seller','shop'],['shop','backend']],c:'#8b5cf6',label:'上架託管',hot:['lk-seller-shop','lk-shop-backend'],nodes:['seller','shop','backend']},
+{t:'1. 賣家上架託管',d:'賣家上架「資料通道配置」+「約定密語」+「媒合入口+媒合頻道與密語」：配置由商城託管不公開，商品頁只呈現規格/地區/價格/加工能力。server agent 在媒合頻道待命並心跳證明在線，配置先試連驗證。',paths:[['seller','shop'],['shop','backend']],c:'#8b5cf6',label:'上架託管',hot:['lk-seller-shop','lk-shop-backend'],nodes:['seller','shop','backend']},
 {t:'2. 收款確認後呈現 PRESENTED',d:'商城確認賣家保證金/上架費、賣家在線、配置有效後商品才 PRESENTED 公開呈現；離線或配置失效自動不可買，避免空頭上架。',paths:[['backend','shop']],c:'#8b5cf6',label:'PRESENTED',hot:['lk-shop-backend'],nodes:['backend','shop']},
-{t:'3. 買方付款買 init 入口',d:'買方付款進 escrow，買下的是 init broker+topic1+密語（sealed 交付），還拿不到 broker real 配置。未付款拿不到入口；席位原子扣減+冪等鍵防重複出售。退款餘額優先抵用。',paths:[['buyer','shop'],['shop','backend'],['backend','init'],['init','client']],c:'#8b5cf6',label:'escrow',hot:['lk-buyer-shop','lk-shop-backend','lk-backend-init','lk-client-init'],nodes:['buyer','shop','backend','init','client']},
-{t:'4. topic1 媒合訊息 MATCH_SENT',d:'商城對 topic1 發媒合訊息：broker real 連接資料 sealed 給雙方+平台簽章，密語以 HMAC 證明持有、不明文上線。竊聽 wildcard 只見密文；每筆專屬短效期憑證，賣家原始配置不下發。',paths:[['backend','init'],['init','client'],['init','server']],c:'#5b8cff',label:'sealed',hot:['lk-backend-init','lk-client-init','lk-server-init'],nodes:['backend','init','client','server']},
-{t:'5. 重送（賣方離線未對接）',d:'商城帳號介面「重送」按鈕：雙方取得新配發 init+topic+動態密語（每 attempt 新產生、後台只存 hash），舊 topic/密語/憑證立即作廢，計時重置，SDK 自動以新參數重接。冷卻+次數上限，超過作廢退款回帳戶餘額。',paths:[['buyer','shop'],['backend','init'],['init','client'],['init','server']],c:'#f59e0b',label:'重送',hot:['lk-buyer-shop','lk-backend-init','lk-client-init','lk-server-init'],nodes:['buyer','shop','backend','init','client','server']},
-{t:'6. 備援 init 切換（驗簽）',d:'SDK 內建初始 init broker（只解記憶體）；商城經初始 init sealed 下發備援資訊，SDK 釘選平台公鑰驗全欄位簽章+TLS 指紋+challenge 試探，驗證失敗回報商城風控、不切換。通過以備援為主、全失敗防抖恢復初始；雙方後台可自訂備援，試連驗證+雙方同意才啟用。',paths:[['backend','init'],['init','client'],['init','server']],c:'#f59e0b',label:'備援init',hot:['lk-backend-init','lk-client-init','lk-server-init'],nodes:['backend','init','client','server']},
-{t:'7. 雙方 ack（SDK 內部）ACKED',d:'ack 由 SDK 內部接管：身分簽章+媒合訊息 hash+密語證明，整合者無感。雙方 ack 同一份媒合資料後才交握，ack 前不連 broker real；重送冪等去重，逾時作廢退款入帳戶餘額。',paths:[['client','init'],['server','init'],['init','backend']],c:'#5b8cff',label:'ack',hot:['lk-client-init','lk-server-init','lk-backend-init'],nodes:['client','server','init','backend']},
-{t:'8. broker real 交握 HANDSHAKING',d:'SDK 內部連 broker real 做 hello 交握認證（雙向 challenge+X25519），payload 端到端 AEAD 加密。交握失敗 SDK 內部重試/補送消化，商城限時作廢是最終防線。',paths:[['client','broker'],['server','broker'],['broker','client'],['broker','server']],c:'#5b8cff',label:'hello',hot:['lk-client-broker','lk-server-broker'],nodes:['client','broker','server']},
-{t:'9. 雙方回報完成 COMPLETED_REPORTED',d:'SDK 內部各自對 init topic1 發完成回報：簽章綁訂單+交握 transcript hash。單方回報不完成；transcript 不一致爭議凍結；限時未收齊雙方回報即媒合作廢自動退款。',paths:[['client','init'],['server','init']],c:'#5b8cff',label:'回報',hot:['lk-client-init','lk-server-init'],nodes:['client','server','init']},
-{t:'10. 脫離 init · 商城確認 MATCH_COMPLETED',d:'雙方暫時脫離 init broker，只留 broker real session；商城後端聽 init 收齊雙方回報後確認 MATCH_COMPLETED→SESSION_ACTIVE。密語/topic 一次性作廢，資料面永遠只走 broker real。',paths:[['init','backend']],c:'#10b981',label:'確認',hot:['lk-backend-init'],nodes:['init','backend','client','broker','server']},
-{t:'11. 兩段加工 SESSION_ACTIVE',d:'client 把原始請求經 broker real 送 server 加工，server 以 KV 回傳加工後請求；response 再送 server 加工後回呼叫端。server 不接觸目標 API，解密錯誤零容忍。',paths:[['client','broker'],['broker','server'],['server','broker'],['broker','client']],c:'#5b8cff',label:'KV',hot:['lk-client-broker','lk-server-broker'],nodes:['client','broker','server']},
+{t:'3. 買方付款買媒合入口',d:'買方付款進 escrow，買下的是媒合入口+媒合頻道+密語（sealed 交付），還拿不到資料通道配置。未付款拿不到入口；席位原子扣減+冪等鍵防重複出售。退款餘額優先抵用。',paths:[['buyer','shop'],['shop','backend'],['backend','init'],['init','client']],c:'#8b5cf6',label:'escrow',hot:['lk-buyer-shop','lk-shop-backend','lk-backend-init','lk-client-init'],nodes:['buyer','shop','backend','init','client']},
+{t:'4. 媒合頻道媒合訊息 MATCH_SENT',d:'商城對媒合頻道發媒合訊息：資料通道連接資料 sealed 給雙方+平台簽章，密語以 HMAC 證明持有、不明文上線。竊聽者只見密文；每筆專屬短效期憑證，賣家原始配置不下發。',paths:[['backend','init'],['init','client'],['init','server']],c:'#5b8cff',label:'sealed',hot:['lk-backend-init','lk-client-init','lk-server-init'],nodes:['backend','init','client','server']},
+{t:'5. 重送（賣方離線未對接）',d:'商城帳號介面「重送」按鈕：雙方取得新配發 媒合入口+頻道+動態密語（每 attempt 新產生、後台只存 hash），舊頻道/密語/憑證立即作廢，計時重置，SDK 自動以新參數重接。冷卻+次數上限，超過作廢退款回帳戶餘額。',paths:[['buyer','shop'],['backend','init'],['init','client'],['init','server']],c:'#f59e0b',label:'重送',hot:['lk-buyer-shop','lk-backend-init','lk-client-init','lk-server-init'],nodes:['buyer','shop','backend','init','client','server']},
+{t:'6. 備援入口切換（驗簽）',d:'SDK 內建初始媒合入口（只解記憶體）；商城經初始入口 sealed 下發備援資訊，SDK 釘選平台公鑰驗全欄位簽章+TLS 指紋+challenge 試探，驗證失敗回報商城風控、不切換。通過以備援為主、全失敗防抖恢復初始；雙方後台可自訂備援，試連驗證+雙方同意才啟用。',paths:[['backend','init'],['init','client'],['init','server']],c:'#f59e0b',label:'備援入口',hot:['lk-backend-init','lk-client-init','lk-server-init'],nodes:['backend','init','client','server']},
+{t:'7. 雙方 ack（SDK 內部）ACKED',d:'ack 由 SDK 內部接管：身分簽章+媒合訊息 hash+密語證明，整合者無感。雙方 ack 同一份媒合資料後才交握，ack 前不連資料通道；重送冪等去重，逾時作廢退款入帳戶餘額。',paths:[['client','init'],['server','init'],['init','backend']],c:'#5b8cff',label:'ack',hot:['lk-client-init','lk-server-init','lk-backend-init'],nodes:['client','server','init','backend']},
+{t:'8. 資料通道交握 HANDSHAKING',d:'SDK 內部連資料通道做 hello 交握認證（雙向 challenge+X25519），payload 端到端 AEAD 加密。交握失敗 SDK 內部重試/補送消化，商城限時作廢是最終防線。',paths:[['client','channel'],['server','channel'],['channel','client'],['channel','server']],c:'#5b8cff',label:'hello',hot:['lk-client-channel','lk-server-channel'],nodes:['client','channel','server']},
+{t:'9. 雙方回報完成 COMPLETED_REPORTED',d:'SDK 內部各自對媒合頻道發完成回報：簽章綁訂單+交握 transcript hash。單方回報不完成；transcript 不一致爭議凍結；限時未收齊雙方回報即媒合作廢自動退款。',paths:[['client','init'],['server','init']],c:'#5b8cff',label:'回報',hot:['lk-client-init','lk-server-init'],nodes:['client','server','init']},
+{t:'10. 脫離媒合入口 · 商城確認 MATCH_COMPLETED',d:'雙方暫時脫離媒合入口，只留資料通道 session；商城後端經媒合入口收齊雙方回報後確認 MATCH_COMPLETED→SESSION_ACTIVE。密語/頻道一次性作廢，資料面永遠只走資料通道。',paths:[['init','backend']],c:'#10b981',label:'確認',hot:['lk-backend-init'],nodes:['init','backend','client','channel','server']},
+{t:'11. 兩段加工 SESSION_ACTIVE',d:'client 把原始請求經資料通道送 server 加工，server 以 KV 回傳加工後請求；response 再送 server 加工後回呼叫端。server 不接觸目標 API，解密錯誤零容忍。',paths:[['client','channel'],['channel','server'],['server','channel'],['channel','client']],c:'#5b8cff',label:'KV',hot:['lk-client-channel','lk-server-channel'],nodes:['client','channel','server']},
 {t:'12. client 打出 API（或 println）',d:'client 從自己的網路真正打出加工後 API；無真實 API 時 dry-run 印出 [println] POST 與加工後 headers/body，回傳 simulated response。',paths:[['client','target'],['target','client']],c:'#f59e0b',label:'POST',hot:['lk-client-target'],nodes:['client','target']},
-{t:'13. 收據對帳 · escrow 放款 SETTLING→CLOSED',d:'session 結束、雙方 hash-only 收據對帳一致後放款（預設）：賣家 90%、平台 10%。每筆專屬憑證撤銷，雙方重連 init 結算。',paths:[['backend','shop'],['shop','seller']],c:'#10b981',label:'放款',hot:['lk-shop-backend','lk-seller-shop'],nodes:['backend','shop','seller']},
-{t:'14. 爭議 / 逾時作廢退款入餘額',d:'賣家離線、ack/交握/回報逾時、錯密語：媒合作廢，escrow 退款回買方商城帳戶餘額供下次購買抵用（明細可查），席位釋回、密語/topic 作廢、憑證撤銷、責任方扣分。爭議裁決/詐欺/平台故障/註銷例外原路退款。',paths:[['buyer','shop'],['shop','backend'],['backend','shop'],['shop','buyer']],c:'#ef4444',label:'退款入餘額',hot:['lk-buyer-shop','lk-shop-backend'],nodes:['buyer','shop','backend']}
+{t:'13. 收據對帳 · escrow 放款 SETTLING→CLOSED',d:'session 結束、雙方 hash-only 收據對帳一致後放款（預設）：賣家 90%、平台 10%。每筆專屬憑證撤銷，雙方重連媒合入口結算。',paths:[['backend','shop'],['shop','seller']],c:'#10b981',label:'放款',hot:['lk-shop-backend','lk-seller-shop'],nodes:['backend','shop','seller']},
+{t:'14. 爭議 / 逾時作廢退款入餘額',d:'賣家離線、ack/交握/回報逾時、錯密語：媒合作廢，escrow 退款回買方商城帳戶餘額供下次購買抵用（明細可查），席位釋回、密語/頻道作廢、憑證撤銷、責任方扣分。爭議裁決/詐欺/平台故障/註銷例外原路退款。',paths:[['buyer','shop'],['shop','backend'],['backend','shop'],['shop','buyer']],c:'#ef4444',label:'退款入餘額',hot:['lk-buyer-shop','lk-shop-backend'],nodes:['buyer','shop','backend']}
 ];
 var root=document.getElementById('anim');
 var pkt=root.querySelector('#pkt'),lab=root.querySelector('#pkt-label');

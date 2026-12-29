@@ -7,12 +7,12 @@
 </head>
 <body>
 <h1>匿名撮合商城平台</h1>
-<p class="sub">賣家上架 broker real 配置+密語（商城託管不公開）· 收款確認後 PRESENTED · 買家付款買 init 入口（init broker+topic1+密語，sealed）· topic1 媒合訊息→雙方 ack→broker real 交握→回報完成→脫離 init · 賣方離線未對接可按「重送」換新 init+topic+密語（冷卻+上限，舊作廢）· 前端只呼叫後端 API</p>
+<p class="sub">賣家上架資料通道配置+密語（商城託管不公開）· 收款確認後 PRESENTED · 買家付款買媒合入口（媒合入口+媒合頻道+密語，sealed）· 媒合訊息→雙方 ack→資料通道交握→回報完成→脫離媒合入口 · 賣方離線未對接可按「重送」換新媒合入口+頻道+密語（冷卻+上限，舊作廢）· 前端只呼叫後端 API</p>
 
 <section>
-  <h2>上架（賣家，broker real 配置託管不公開）</h2>
+  <h2>上架（賣家，資料通道配置託管不公開）</h2>
   <label>賣家 ID <input id="sellerId" value="server-1"></label>
-  <label>商品名稱 <input id="listingName" value="broker real 席位"></label>
+  <label>商品名稱 <input id="listingName" value="資料通道席位"></label>
   <label>價格 <input id="listingPrice" type="number" value="1000"></label>
   <label>席位數 <input id="listingSeats" type="number" value="2"></label>
   <label>約定密語 <input id="listingPassphrase" type="password" placeholder="託管不公開"></label>
@@ -20,7 +20,7 @@
 </section>
 
 <section>
-  <h2>商品列表（只呈現規格/地區/價格/加工能力，勾選下單買 init 入口）</h2>
+  <h2>商品列表（只呈現規格/地區/價格/加工能力，勾選下單買媒合入口）</h2>
   <div id="listings">載入中…</div>
   <p>合計：<b id="total">0</b>
      買家 ID <input id="buyerId" value="client-1">
@@ -30,8 +30,8 @@
 
 <section><h2>商城訂單 / escrow 狀態</h2><div id="shopOrders">載入中…</div></section>
 <section><h2>餘額 / 平台收益 / escrow 總額</h2><pre id="credits">載入中…</pre></section>
-<section><h2>自訂備援 init broker（雙方同意才啟用）</h2>
-  <p class="sub">SDK 內建初始 init broker（只解記憶體）；商城經初始 init 下發備援資訊（平台簽章+sealed），驗證連通後以備援為主、全失敗才恢復初始。⚠ 自訂備援擁有者可見連線 metadata（IP/時間/topic），內容仍 sealed/E2E 加密。</p>
+<section><h2>自訂備援媒合入口（雙方同意才啟用）</h2>
+  <p class="sub">SDK 內建初始媒合入口（只解記憶體）；商城經初始入口下發備援資訊（平台簽章+sealed），驗證連通後以備援為主、全失敗才恢復初始。⚠ 自訂備援擁有者可見連線 metadata（IP/時間/頻道），內容仍 sealed/E2E 加密。</p>
   <label>提案者 ID <input id="cbProposer" value="client-1"></label>
   <label>買家 ID <input id="cbBuyer" value="client-1"></label>
   <label>賣家 ID <input id="cbSeller" value="server-1"></label>
@@ -48,7 +48,7 @@
   <pre id="cbImportOut"></pre>
   <p class="sub">模板不含密語明文（後台動態產生）；public-test 模板僅供測試，正式環境禁用。公開測試配置見 poc/backup-init-templates.json（一台初始、其餘備援）。</p>
 </section>
-<section><h2>席位範本包（客戶自備 broker 配置）</h2>
+<section><h2>席位範本包（客戶自備節點配置）</h2>
   <button id="seatTemplate">產生範本包</button>
   <pre id="seatOut"></pre>
 </section>

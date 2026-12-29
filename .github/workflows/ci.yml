@@ -15,7 +15,7 @@ jobs:
           test -f app.js
           test -f marketplace.js
           test -f styles.css
-          test -f docs/assets/marketplace-animation.gif
+          test -f docs/marketplace-animation.html
           test -f plugin/relay-market.js
           test -f plugin/relay-market-client.js
           test -f plugin/src/normalize.js
@@ -23,7 +23,7 @@ jobs:
           test -f docs/host-integration.md
           test -f demo/index.html
           grep -q "relay-market" demo/index.html
-          ! grep -qiE "mqtt|broker|topic" plugin/relay-market.js plugin/relay-market-client.js plugin/src/*.js demo/index.html
+          ! grep -qiE "mqtt|broker|topic" plugin/relay-market.js plugin/relay-market-client.js plugin/src/*.js demo/index.html docs/marketplace-animation.html landing/index.html
           grep -qi "<html" index.html
           grep -qi "<html" marketplace.html
           echo "static files ok"

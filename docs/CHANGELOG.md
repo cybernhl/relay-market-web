@@ -1,3 +1,10 @@
+## 2026-12-29 public 前整理
+
+- README 補結構圖（core/shared/app 分層對照）、模組職責表、快速開始、文件索引；LICENSE proprietary 佔位提醒（授權待 owner 決定）
+- secret 掃描（工作樹 + git history）：無真實密碼/token/私鑰，命中皆範例/測試佔位值
+- transport 洩漏檢查：公開面（README/plugin/demo）維持中性用語；技術文件與程式碼內部實作細節屬內部文件，public 前由 owner 決定揭露範圍
+- 流程動畫中性化：HTML 改中性用語（媒合入口/資料通道/媒合頻道）；GIF/MP4 二進位版移出 repo（畫面含舊用語，待以中性版重製），README/landing/CI 改指向中性 HTML
+
 ## 2026-12-25 初代全流程
 
 - plugin 購買送 dispatch:true、訂單輪詢延長、手機狀態/輔助配對碼顯示、賣家訂單 tab；demo ?as=buyer/seller 固定身分；npm test 27 passed，Pages 已部署

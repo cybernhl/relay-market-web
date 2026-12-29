@@ -12,6 +12,44 @@ Anonymous matching marketplace web frontend — listings, orders, escrow and acc
 
 商城前端：假名上架/選購/下單、escrow 與帳戶餘額、訂單狀態、重送按鈕、備援設定介面。獨立部署，只呼叫 relay-market-api 的 HTTPS API，不直連任何傳輸層。
 
+## 結構（對照 core / shared / app 分層）
+
+本 repo 是 **app 層（前端）**，不含傳輸實作；共用邏輯在 `plugin/src/`，宿主只嵌入元件或 JS SDK。
+
+```
+relay-market-web/
+├── landing/          入口頁（部署根目錄，導向 demo/）
+├── demo/             模擬宿主頁（嵌入 plugin，接後端 API / mock）
+├── plugin/
+│   ├── relay-market.js         Web Component 入口 <relay-market>（只註冊）
+│   ├── relay-market-client.js  JS SDK RelayMarketClient（宿主自建 UI 用）
+│   └── src/          shared：element/views/sell-form/normalize/
+│                     api-adapter/mock-adapter/styles（各單一職責）
+├── index.html / marketplace.html   PoC dashboard / 商城頁（舊介面）
+├── app.js / marketplace.js / styles.css
+├── docs/             文件與流程動畫（中性版 HTML）
+└── tests/            plugin DOM + 單元測試（npm test）
+```
+
+| 模組 | 職責 |
+|---|---|
+| `landing/` | 對外入口：主視覺、功能卡、流程說明、demo CTA |
+| `demo/` | 模擬宿主整合範例；身分 token 由宿主提供 |
+| `plugin/src/relay-market-element.js` | 元件殼：屬性/事件、宿主 token 與主題注入 |
+| `plugin/src/views.js` / `sell-form.js` | 上架列表/訂單/餘額畫面；賣家節點配置表單 |
+| `plugin/src/normalize.js` | 節點配置格式檢查與正規化（密碼遮罩不回填） |
+| `plugin/src/api-adapter.js` / `mock-adapter.js` | 後端 API 資料層 / 離線 mock 資料層 |
+| `plugin/src/styles/` | 樣式模組（base/cards/forms，styles.js 只組裝） |
+| `index.html` 等根目錄頁 | PoC 舊介面，只呼叫後端 HTTP API |
+
+## 快速開始
+
+```bash
+npm install && npm test                 # plugin 測試（27 項）
+python3 -m http.server 18083            # 本地預覽後開 /demo/ 或 /marketplace.html
+# 正式 demo：https://relay-market-demo.pages.dev/（api 模式接 Workers 後端）
+```
+
 ## 與其他 repo 的關係
 
 | Repo | 職責 |
@@ -22,21 +60,26 @@ Anonymous matching marketplace web frontend — listings, orders, escrow and acc
 | relay-sdk-core | SDK 共用核心（私有） |
 | relay-sdk-server | 加工端 SDK |
 | relay-sdk-client | 執行端 SDK |
+| relay-demo-server-app | 加工端示意 app |
+| relay-demo-client-app | 執行端示意 app（含 Android demo） |
 
 ## 狀態
 
 PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 驗證；尚未發布正式版，介面可能變更。
 
-## 文件
+## 文件索引
 
-見 [docs/](docs/README.md)。
+- [docs/README.md](docs/README.md)：文件總索引
+- [docs/host-integration.md](docs/host-integration.md)：宿主整合（plugin / JS SDK）
+- [docs/plugin-demo.md](docs/plugin-demo.md)：plugin 與靜態部署 demo
+- [docs/architecture.md](docs/architecture.md)：前端架構規劃
+- [docs/marketplace-animation.html](docs/marketplace-animation.html)：流程動畫（中性版，離線開啟）
+- [docs/CHANGELOG.md](docs/CHANGELOG.md)：變更歷史
 
 ## 展示
 
-![匿名撮合商城平台流程動畫](docs/assets/marketplace-animation.gif)
-
-- MP4 版：[docs/assets/marketplace-animation.mp4](docs/assets/marketplace-animation.mp4)（GitHub README 不保證內嵌播放 MP4，以 GIF 為主）
-- 互動版：[docs/marketplace-animation.html](docs/marketplace-animation.html)（離線開啟，14 步）
+- 互動版流程動畫（中性用語）：[docs/marketplace-animation.html](docs/marketplace-animation.html)（離線開啟，14 步）
+- GIF/MP4 二進位版已於 2026-12-29 移出 repo：舊畫面含傳輸層用語，待以中性版 HTML 重製後再放回。
 
 ## Plugin（宿主商城嵌入）
 
@@ -58,10 +101,13 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 
 > Git 規則：動手前先 fetch / pull --rebase 同步、不開分支、不 force push，見 [docs/git-workflow.md](docs/git-workflow.md)。
 
+> 授權：`LICENSE` 目前為 proprietary 佔位（All rights reserved），正式授權方式待 owner 決定；public 前須先定版，勿逕行套用開源授權。
+
 ## History / 變更歷史
 
 | 日期 | 版本 | 變更 |
 |---|---|---|
+| 2026-12-29 | v0.1.0-poc | public 前整理：README 補結構圖/模組職責表/快速開始/文件索引、LICENSE 佔位提醒；secret 與 transport 洩漏掃描（見 docs/CHANGELOG） |
 | 2026-12-24 | v0.1.0-poc | 初始骨架：README + docs/architecture.md（`d4bb2b7`） |
 | 2026-12-24 | v0.1.0-poc | PoC 拆分進 repo：dashboard + 商城前端（上架/下單/escrow/餘額/重送/備援模板匯入匯出）、流程動畫 GIF/MP4/互動 HTML（`8f74657`） |
 | 2026-12-24 | v0.1.0-poc | 補齊 .gitignore、LICENSE 佔位、SECURITY.md、CI 靜態檢查 workflow、版本 badge（`f6e8029`） |

@@ -83,7 +83,7 @@ python3 -m http.server 18083
 
 - Cloudflare Pages project `relay-market-demo`：https://relay-market-demo.pages.dev/
 - `/demo/` 為 api 模式，接 https://relay-market-api-demo.sitdev002.workers.dev（D1）；每瀏覽器獨立 demo 帳號，mock 模式仍保留給離線展示。
-- 根目錄為入口頁（導向 `/demo/` + 流程動畫），不部署舊 dashboard 當門面；staging 只含入口頁、`demo/`、`plugin/`、`docs/assets/`。
+- 根目錄為入口頁（導向 `/demo/` + 流程動畫），不部署舊 dashboard 當門面；staging 只含入口頁、`demo/`、`plugin/`、`docs/marketplace-animation.html`（中性版動畫；GIF/MP4 已移出 repo）。
 - 以 wrangler + API token 部署（token 不入 repo）；更新時重組 staging 後 `wrangler pages deploy <staging> --project-name relay-market-demo --branch main`。
 
 ## 初代驗證公開 Demo 雙部署點（2026-12-25）
@@ -93,7 +93,7 @@ python3 -m http.server 18083
 | Cloudflare Pages | https://relay-market-demo.pages.dev/ （demo 在 `/demo/`） | 主站 |
 | EdgeOne Makers | https://relay-market-demo-dpfcqmbeg8ez.edgeone.dev/ （demo 在 `/demo/`） | 備援/對照，證明不綁單一託管商 |
 
-- 兩邊同一份靜態 staging（landing 入口 + `demo/` + `plugin/` + `docs/assets/`），
+- 兩邊同一份靜態 staging（landing 入口 + `demo/` + `plugin/` + `docs/marketplace-animation.html`），
   landing 與 demo 頁互鏈對方部署點。
 - 兩邊皆 `mode="api"` 連同一後端 https://relay-market-api-demo.sitdev002.workers.dev
   （Workers + D1）；後端 CORS `ALLOWED_ORIGINS` 已加入 EdgeOne 網域
